@@ -16,7 +16,8 @@
 | CSV export | cells beginning with `= + - @` are neutralised |
 
 # Known limitations
-- **Not verified here:** Docker Compose build/run; a screen recording and full screenshot set (only login screenshots exist); layout checked only through unit tests and build, not on real devices.
+- **Not verified:** Docker Compose build/run. The UI was checked in a desktop browser, with phone layouts in a 390 px viewport, not on physical devices.
+- A screen recording of the demo flow is not included.
 - Attendance *corrections* by admin are not implemented (spec lists them only as an audit example).
 - Export is CSV only (no .xlsx). "Trends" are covered by the weekly summary, there are no charts.
 - Employees cannot edit their own profile; only an admin replaces an existing signature.

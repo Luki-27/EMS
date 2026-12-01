@@ -38,7 +38,7 @@ Check-in only works between **07:30 and 09:00** business time (default zone `Afr
 ## Tests
 
 ```bash
-cd backend && dotnet test        # 34 tests; integration tests use database EmployeeManagement_Tests
+cd backend && dotnet test        # 35 tests; integration tests use database EmployeeManagement_Tests
 cd frontend/employee-management-ui && npm test
 ```
 Integration tests need SQL Server; override with the `TEST_SQL_CONNECTION` environment variable.
@@ -47,7 +47,7 @@ Integration tests need SQL Server; override with the `TEST_SQL_CONNECTION` envir
 
 - [Architecture](documentation/architecture.md) · [Database schema](documentation/database-schema.md) · [API guide](documentation/api-guide.md)
 - [Installation & deployment](documentation/installation-guide.md) · [User guide](documentation/user-guide.md)
-- [Security summary & known limitations](documentation/security-and-limitations.md)
+- [Security summary & known limitations](documentation/security-and-limitations.md) · [Screenshots](documentation/screenshots/README.md)
 
 ## Business decisions (spec left these open)
 
