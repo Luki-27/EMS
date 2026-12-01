@@ -54,6 +54,16 @@ public class AttendanceCheckInTests
     }
 
     [Fact]
+    public void Rejection_message_reflects_the_configured_window()
+    {
+        var policy = new AttendancePolicy(new TimeOnly(8, 0), new TimeOnly(10, 15), new TimeOnly(9, 0));
+
+        var result = AttendanceRecord.CheckIn(ActiveEmployee(), Utc(10, 30), Zone, policy);
+
+        result.Error.Message.Should().Be("Check-in is allowed only between 8:00 AM and 10:15 AM.");
+    }
+
+    [Fact]
     public void CheckIn_after_late_threshold_is_marked_late()
     {
         var result = AttendanceRecord.CheckIn(ActiveEmployee(), Utc(8, 31), Zone, Policy);

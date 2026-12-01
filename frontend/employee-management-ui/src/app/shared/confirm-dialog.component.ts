@@ -12,7 +12,7 @@ export interface ConfirmData { title: string; message: string; confirmText?: str
     <mat-dialog-content>{{ data.message }}</mat-dialog-content>
     <mat-dialog-actions align="end">
       <button mat-button [mat-dialog-close]="false">Cancel</button>
-      <button mat-flat-button [color]="data.danger ? 'warn' : 'primary'" [mat-dialog-close]="true" cdkFocusInitial>
+      <button mat-flat-button [class.btn-danger]="data.danger" [mat-dialog-close]="true" cdkFocusInitial>
         {{ data.confirmText ?? 'Confirm' }}
       </button>
     </mat-dialog-actions>`

@@ -9,6 +9,7 @@ html {
   ));
 }
 
+*, *::before, *::after { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
 body { font-family: Roboto, 'Segoe UI', Arial, sans-serif; background: #eef3f6; }
 h1 { font-size: 1.6rem; margin: 4px 0 16px; color: #052d49; }
@@ -18,3 +19,11 @@ a:focus-visible, button:focus-visible { outline: 3px solid #00a6c8; outline-offs
 
 .toast-success { --mat-snack-bar-button-color: #fff; --mdc-snackbar-container-color: #087f5b; --mdc-snackbar-supporting-text-color: #fff; }
 .toast-error { --mat-snack-bar-button-color: #fff; --mdc-snackbar-container-color: #b42318; --mdc-snackbar-supporting-text-color: #fff; }
+
+// Material 3 ignores color="warn", so destructive actions are styled explicitly.
+.btn-danger { --mdc-filled-button-container-color: #b42318; --mdc-filled-button-label-text-color: #fff; }
+.text-danger { color: #b42318 !important; --mdc-outlined-button-label-text-color: #b42318; }
+
+// Keep dates, times and durations on one line; wide tables scroll inside their wrapper on phones.
+.mat-mdc-cell { white-space: nowrap; }
+.mat-column-changes { white-space: normal; }

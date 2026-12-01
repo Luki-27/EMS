@@ -26,7 +26,7 @@ public class AttendanceRecord : Entity
         var local = TimeZoneInfo.ConvertTimeFromUtc(utcNow, businessZone);
         var time = TimeOnly.FromDateTime(local);
         if (time < policy.WindowStart || time > policy.WindowEnd)
-            return AttendanceErrors.OutsideWindow;
+            return AttendanceErrors.OutsideWindow(policy);
 
         return Result.Success(new AttendanceRecord
         {

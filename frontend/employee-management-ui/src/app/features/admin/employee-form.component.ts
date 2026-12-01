@@ -26,13 +26,15 @@ const PASSWORD = [Validators.required, Validators.minLength(8), Validators.patte
       <mat-card-content>
         <form [formGroup]="form" (ngSubmit)="submit()" novalidate class="grid">
           @for (f of fields; track f.name) {
-            <mat-form-field appearance="outline">
-              <mat-label>{{ f.label }}</mat-label>
-              <input matInput [type]="f.type ?? 'text'" [formControlName]="f.name" [attr.autocomplete]="f.name === 'password' ? 'new-password' : 'off'" />
-              @if (form.get(f.name)?.errors; as e) { <mat-error>{{ message(f.name, e) }}</mat-error> }
-            </mat-form-field>
+            @if (f.name !== 'password' || !id()) {
+              <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                <mat-label>{{ f.label }}</mat-label>
+                <input matInput [type]="f.type ?? 'text'" [formControlName]="f.name" [attr.autocomplete]="f.name === 'password' ? 'new-password' : 'off'" />
+                @if (form.get(f.name)?.errors; as e) { <mat-error>{{ message(f.name, e) }}</mat-error> }
+              </mat-form-field>
+            }
           }
-          <mat-form-field appearance="outline">
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
             <mat-label>Role</mat-label>
             <mat-select formControlName="role"><mat-option value="Employee">Employee</mat-option><mat-option value="Admin">Admin</mat-option></mat-select>
           </mat-form-field>
@@ -44,7 +46,7 @@ const PASSWORD = [Validators.required, Validators.minLength(8), Validators.patte
       </mat-card-content>
     </mat-card>`,
   styles: `
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 4px 16px; padding-top: 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px 16px; padding-top: 12px; align-items: start; }
     .buttons { grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: 8px; }`
 })
 export class EmployeeFormComponent implements OnInit {
@@ -74,7 +76,7 @@ export class EmployeeFormComponent implements OnInit {
     { name: 'phoneNumber', label: 'Phone number', type: 'tel' }, { name: 'nationalId', label: 'National ID' },
     { name: 'dateOfBirth', label: 'Date of birth', type: 'date' }, { name: 'email', label: 'Email (login)', type: 'email' },
     { name: 'password', label: 'Initial password', type: 'password' }
-  ].filter(f => f.name !== 'password' || !this.id());
+  ];
 
   ngOnInit(): void {
     const id = this.id();

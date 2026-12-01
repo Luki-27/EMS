@@ -60,7 +60,7 @@ import { ConfirmDialogComponent } from '../../shared/confirm-dialog.component';
             <div class="row-actions">
               <a mat-stroked-button [routerLink]="['/admin/employees', e.id]">View</a>
               <a mat-stroked-button [routerLink]="['/admin/employees', e.id, 'edit']">Edit</a>
-              <button mat-stroked-button color="warn" (click)="remove(e)">Delete</button>
+              <button mat-stroked-button class="text-danger" (click)="remove(e)">Delete</button>
             </div>
           </mat-card>
         } @empty { @if (!loading()) { <p class="muted">No employees found.</p> } }
@@ -81,7 +81,7 @@ import { ConfirmDialogComponent } from '../../shared/confirm-dialog.component';
             <td mat-cell *matCellDef="let e" class="actions">
               <a mat-icon-button [routerLink]="['/admin/employees', e.id]" aria-label="View"><mat-icon>visibility</mat-icon></a>
               <a mat-icon-button [routerLink]="['/admin/employees', e.id, 'edit']" aria-label="Edit"><mat-icon>edit</mat-icon></a>
-              <button mat-icon-button color="warn" (click)="remove(e)" aria-label="Delete"><mat-icon>delete</mat-icon></button>
+              <button mat-icon-button class="text-danger" (click)="remove(e)" aria-label="Delete"><mat-icon>delete</mat-icon></button>
             </td></ng-container>
           <tr mat-header-row *matHeaderRowDef="columns"></tr>
           <tr mat-row *matRowDef="let row; columns: columns"></tr>
