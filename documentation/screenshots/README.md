@@ -1,6 +1,6 @@
 # Screenshots
 
-Captured from the Development setup with demo data. Screenshots 13, 14, 16 and 21 (and the attendance pages) use a temporary 00:00-23:59 check-in window so that check-in could be shown outside 07:30-09:00; the default window is unchanged. Some images predate small styling changes (red delete actions, non-wrapping table cells).
+Captured from the app running with demo data. Screenshots 10, 11, 13, 14 and 16 show a check-in made with a temporary 00:00-23:59 window, so that it could be shown outside 07:30-09:00; the default window is unchanged. Phone screenshots use a 390 px emulated viewport.
 
 ## Admin dashboard
 
