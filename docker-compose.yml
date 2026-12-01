@@ -1,0 +1,36 @@
+# docker compose up --build   (copy .env.example to .env first and set real secrets)
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${SA_PASSWORD:?set SA_PASSWORD in .env}
+    volumes: [sqldata:/var/opt/mssql]
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -Q 'SELECT 1' || exit 1"]
+      interval: 10s
+      retries: 12
+
+  api:
+    build: ./backend
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ConnectionStrings__DefaultConnection: "Server=db;Database=EmployeeManagement;User Id=sa;Password=${SA_PASSWORD};TrustServerCertificate=True"
+      Jwt__Key: ${JWT_KEY:?set JWT_KEY (32+ chars) in .env}
+      Database__MigrateOnStartup: "true"
+      Security__RequireHttps: "false"      # TLS terminates at your ingress / load balancer
+      Seed__AdminEmail: ${ADMIN_EMAIL:?set ADMIN_EMAIL in .env}
+      Seed__AdminPassword: ${ADMIN_PASSWORD:?set ADMIN_PASSWORD in .env}
+      Attendance__BusinessTimeZone: ${BUSINESS_TIME_ZONE:-Africa/Cairo}
+    volumes: [signatures:/app/uploads]
+
+  web:
+    build: ./frontend/employee-management-ui
+    depends_on: [api]
+    ports: ["8080:80"]
+
+volumes:
+  sqldata:
+  signatures:
