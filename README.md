@@ -47,7 +47,7 @@ Integration tests need SQL Server; override with the `TEST_SQL_CONNECTION` envir
 
 - [Architecture](documentation/architecture.md) · [Database schema](documentation/database-schema.md) · [API guide](documentation/api-guide.md)
 - [Installation & deployment](documentation/installation-guide.md) · [User guide](documentation/user-guide.md)
-- [Security summary & known limitations](documentation/security-and-limitations.md) · [Screenshots](documentation/screenshots/README.md)
+- [Security summary & known limitations](documentation/security-and-limitations.md) · [Screenshots](documentation/screenshots/README.md) · [Demo recording](documentation/recording/demo.webm) (5½ min, WebM; download to play)
 
 ## Business decisions (spec left these open)
 

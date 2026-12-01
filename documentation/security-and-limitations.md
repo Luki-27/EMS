@@ -17,7 +17,7 @@
 
 # Known limitations
 - **Not verified:** Docker Compose build/run. The UI was checked in a desktop browser, with phone layouts in a 390 px viewport, not on physical devices.
-- A screen recording of the demo flow is not included.
+- The [demo recording](recording/demo.webm) has on-screen captions and no voice-over. Its successful and duplicate check-ins use a temporary all-day window, which the captions state.
 - Attendance *corrections* by admin are not implemented (spec lists them only as an audit example).
 - Export is CSV only (no .xlsx). "Trends" are covered by the weekly summary, there are no charts.
 - Employees cannot edit their own profile; only an admin replaces an existing signature.
