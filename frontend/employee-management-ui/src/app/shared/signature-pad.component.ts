@@ -14,8 +14,8 @@ import { MatIconModule } from '@angular/material/icon';
       <button mat-flat-button color="primary" type="button" [disabled]="!hasInk()" (click)="save()"><mat-icon>check</mat-icon> Use this signature</button>
     </div>`,
   styles: `
-    canvas { width: 100%; max-width: 480px; aspect-ratio: 8 / 3; border: 1px dashed #7a8794; border-radius: 8px; background: #fff; touch-action: none; cursor: crosshair; display: block; }
-    .actions { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }`
+    canvas { width: 100%; max-width: 480px; aspect-ratio: 8 / 3; border: 1.5px dashed #c7d2fe; border-radius: 12px; background: #fcfcff; touch-action: none; cursor: crosshair; display: block; }
+    .actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }`
 })
 export class SignaturePadComponent implements AfterViewInit {
   readonly signed = output<Blob>();

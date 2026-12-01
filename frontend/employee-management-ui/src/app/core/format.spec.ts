@@ -1,4 +1,4 @@
-import { BusinessTimePipe, DurationPipe, toIsoDate } from './format';
+import { BusinessTimePipe, DurationPipe, InitialsPipe, toIsoDate } from './format';
 
 describe('DurationPipe', () => {
   const pipe = new DurationPipe();
@@ -16,4 +16,11 @@ describe('BusinessTimePipe', () => {
 
 describe('toIsoDate', () => {
   it('uses local calendar fields with zero padding', () => expect(toIsoDate(new Date(2026, 2, 5))).toBe('2026-03-05'));
+});
+
+describe('InitialsPipe', () => {
+  const pipe = new InitialsPipe();
+  it('takes the first letter of the first and last words', () => expect(pipe.transform('sara bint hassan')).toBe('SH'));
+  it('handles a single name', () => expect(pipe.transform('Cher')).toBe('C'));
+  it('falls back for an empty value', () => expect(pipe.transform('  ')).toBe('?'));
 });

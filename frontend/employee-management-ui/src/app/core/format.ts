@@ -22,3 +22,14 @@ export class BusinessTimePipe implements PipeTransform {
 
 export const toIsoDate = (d: Date) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+/** "Sara Hassan" -> "SH", used for avatar circles. */
+@Pipe({ name: 'initials' })
+export class InitialsPipe implements PipeTransform {
+  transform(name: string | null | undefined): string {
+    const words = (name ?? '').trim().split(/\s+/).filter(Boolean);
+    if (!words.length) return '?';
+    const letters = words.length === 1 ? words[0][0] : words[0][0] + words[words.length - 1][0];
+    return letters.toUpperCase();
+  }
+}

@@ -3,27 +3,132 @@
 html {
   color-scheme: light;
   @include mat.theme((
-    color: (primary: mat.$azure-palette, tertiary: mat.$cyan-palette, theme-type: light),
-    typography: Roboto,
-    density: 0
+    color: (primary: mat.$violet-palette, theme-type: light),
+    typography: (plain-family: 'Inter', brand-family: 'Inter'),
+    density: -1
   ));
+}
+
+html {
+  // Design tokens
+  --app-bg: #f5f7fb;
+  --app-surface: #ffffff;
+  --app-border: #e6e9f0;
+  --app-text: #0f172a;
+  --app-muted: #64748b;
+  --app-primary: #4f46e5;
+  --app-primary-soft: #eef2ff;
+  --app-success: #047857;
+  --app-success-soft: #ecfdf5;
+  --app-warn: #b45309;
+  --app-warn-soft: #fffbeb;
+  --app-danger: #b91c1c;
+  --app-danger-soft: #fef2f2;
+  --app-sidebar: #0f172a;
+  --app-radius: 14px;
+  --app-shadow: 0 1px 2px rgba(15, 23, 42, .05), 0 1px 3px rgba(15, 23, 42, .04);
+
+  // Map the tokens onto Angular Material's system variables and component shapes.
+  --mat-sys-primary: var(--app-primary);
+  --mat-sys-on-primary: #ffffff;
+  --mat-sys-surface: var(--app-surface);
+  --mat-sys-background: var(--app-bg);
+  --mat-sys-surface-container: var(--app-surface);
+  --mat-sys-surface-container-low: var(--app-surface);
+  --mat-sys-surface-container-high: var(--app-surface);
+  --mat-sys-outline: #cbd5e1;
+  --mat-sys-outline-variant: var(--app-border);
+  --mdc-outlined-text-field-container-shape: 10px;
+  --mat-select-container-elevation-shadow: 0 10px 30px rgba(15, 23, 42, .12);
+  --mdc-filled-button-container-shape: 10px;
+  --mdc-outlined-button-container-shape: 10px;
+  --mdc-text-button-container-shape: 10px;
+  --mdc-outlined-button-outline-color: #d5dae5;
+  --mdc-dialog-container-shape: 16px;
+  --mat-table-background-color: transparent;
+  --mat-table-row-item-outline-color: var(--app-border);
+  --mat-paginator-container-background-color: transparent;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
-body { font-family: Roboto, 'Segoe UI', Arial, sans-serif; background: #eef3f6; }
-h1 { font-size: 1.6rem; margin: 4px 0 16px; color: #052d49; }
-h2 { font-size: 1.2rem; color: #052d49; }
-mat-card { margin-bottom: 4px; }
-a:focus-visible, button:focus-visible { outline: 3px solid #00a6c8; outline-offset: 2px; }
+body {
+  font-family: Inter, 'Segoe UI', Arial, sans-serif;
+  background: var(--app-bg);
+  color: var(--app-text);
+  -webkit-font-smoothing: antialiased;
+}
+h1 { font-size: 1.55rem; font-weight: 700; letter-spacing: -.02em; margin: 0; }
+h2 { font-size: 1.05rem; font-weight: 600; margin: 0 0 12px; }
+a:focus-visible, button:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2px; }
 
-.toast-success { --mat-snack-bar-button-color: #fff; --mdc-snackbar-container-color: #087f5b; --mdc-snackbar-supporting-text-color: #fff; }
-.toast-error { --mat-snack-bar-button-color: #fff; --mdc-snackbar-container-color: #b42318; --mdc-snackbar-supporting-text-color: #fff; }
+// ---------- page layout ----------
+.page-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
+.page-header p { margin: 4px 0 0; color: var(--app-muted); font-size: .92rem; }
+.page-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.muted { color: var(--app-muted); }
+
+// ---------- surfaces ----------
+.mat-mdc-card {
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius) !important;
+  box-shadow: var(--app-shadow) !important;
+}
+.card-title { padding: 18px 20px 0; margin: 0; font-size: 1rem; font-weight: 600; }
+.card-body { padding: 16px 20px 20px; }
+
+// ---------- tables ----------
+.table-card { overflow: hidden; }
+.table-wrap { overflow-x: auto; }
+.table-wrap table { width: 100%; }
+.mat-mdc-header-cell {
+  background: #f8fafc;
+  color: var(--app-muted) !important;
+  font-size: .74rem !important;
+  font-weight: 600 !important;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+.mat-mdc-row:hover { background: #fafbff; }
+// Keep dates, times and durations on one line; wide tables scroll inside their wrapper on phones.
+.mat-mdc-cell { white-space: nowrap; font-size: .9rem; }
+.mat-column-changes { white-space: normal; }
+.mat-mdc-no-data-row .mat-mdc-cell, tr.mat-row > td.mat-cell { padding: 28px 20px; text-align: center; color: var(--app-muted); }
+.empty { padding: 28px; text-align: center; color: var(--app-muted); }
+
+// ---------- status pills ----------
+.pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px;
+  font-size: .76rem; font-weight: 600; line-height: 1.5; white-space: nowrap;
+  background: #f1f5f9; color: #475569;
+}
+.pill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.pill-success { background: var(--app-success-soft); color: var(--app-success); }
+.pill-warn { background: var(--app-warn-soft); color: var(--app-warn); }
+.pill-danger { background: var(--app-danger-soft); color: var(--app-danger); }
+.pill-primary { background: var(--app-primary-soft); color: var(--app-primary); }
+
+// ---------- avatars ----------
+.avatar {
+  display: inline-grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 50%;
+  background: var(--app-primary-soft); color: var(--app-primary); font-size: .78rem; font-weight: 700;
+}
+.avatar-lg { width: 60px; height: 60px; font-size: 1.15rem; }
+.person { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.person strong { display: block; font-weight: 600; }
+.person small { display: block; color: var(--app-muted); font-size: .8rem; }
+
+// ---------- definition lists ----------
+.details { display: grid; grid-template-columns: auto 1fr; margin: 0; }
+.details dt, .details dd { padding: 10px 0; border-bottom: 1px solid var(--app-border); margin: 0; font-size: .9rem; }
+.details dt { color: var(--app-muted); padding-right: 24px; }
+.details dd { font-weight: 500; text-align: right; word-break: break-word; }
+.details dt:last-of-type, .details dd:last-of-type { border-bottom: 0; }
 
 // Material 3 ignores color="warn", so destructive actions are styled explicitly.
-.btn-danger { --mdc-filled-button-container-color: #b42318; --mdc-filled-button-label-text-color: #fff; }
-.text-danger { color: #b42318 !important; --mdc-outlined-button-label-text-color: #b42318; }
+.btn-danger { --mdc-filled-button-container-color: var(--app-danger); --mdc-filled-button-label-text-color: #fff; }
+.text-danger { color: var(--app-danger) !important; --mdc-outlined-button-label-text-color: var(--app-danger); }
 
-// Keep dates, times and durations on one line; wide tables scroll inside their wrapper on phones.
-.mat-mdc-cell { white-space: nowrap; }
-.mat-column-changes { white-space: normal; }
+.toast-success { --mat-snack-bar-button-color: #fff; --mdc-snackbar-container-color: #047857; --mdc-snackbar-supporting-text-color: #fff; --mdc-snackbar-container-shape: 12px; }
+.toast-error { --mat-snack-bar-button-color: #fff; --mdc-snackbar-container-color: #b91c1c; --mdc-snackbar-supporting-text-color: #fff; --mdc-snackbar-container-shape: 12px; }

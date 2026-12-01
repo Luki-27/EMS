@@ -14,31 +14,37 @@ import { ResponsiveService } from '../../core/responsive.service';
   selector: 'app-history',
   imports: [MatTableModule, MatPaginatorModule, MatCardModule, MatProgressBarModule, DurationPipe, BusinessTimePipe],
   template: `
-    <h1>Attendance history</h1>
-    @if (loading()) { <mat-progress-bar mode="indeterminate" /> }
-    @if (responsive.isMobile()) {
-      <div class="cards">
-        @for (r of rows(); track r.id) {
-          <mat-card class="rec"><strong>{{ r.attendanceDate }}</strong>
-            <div class="muted">{{ r.checkInAtUtc | businessTime: tz() }} → {{ r.checkOutAtUtc | businessTime: tz() }} · {{ r.workedMinutes | duration }}</div>
-            <div>{{ r.isMissingCheckOut ? 'Missing check-out' : r.status }}</div></mat-card>
-        } @empty { <p class="muted">No records yet.</p> }
-      </div>
-    } @else {
-      <div class="table-wrap">
-        <table mat-table [dataSource]="rows()">
-          <ng-container matColumnDef="date"><th mat-header-cell *matHeaderCellDef>Date</th><td mat-cell *matCellDef="let r">{{ r.attendanceDate }}</td></ng-container>
-          <ng-container matColumnDef="in"><th mat-header-cell *matHeaderCellDef>Check-in</th><td mat-cell *matCellDef="let r">{{ r.checkInAtUtc | businessTime: tz() }}</td></ng-container>
-          <ng-container matColumnDef="out"><th mat-header-cell *matHeaderCellDef>Check-out</th><td mat-cell *matCellDef="let r">{{ r.checkOutAtUtc | businessTime: tz() }}</td></ng-container>
-          <ng-container matColumnDef="worked"><th mat-header-cell *matHeaderCellDef>Worked</th><td mat-cell *matCellDef="let r">{{ r.workedMinutes | duration }}</td></ng-container>
-          <ng-container matColumnDef="status"><th mat-header-cell *matHeaderCellDef>Status</th><td mat-cell *matCellDef="let r">{{ r.isMissingCheckOut ? 'Missing check-out' : r.status }}</td></ng-container>
-          <tr mat-header-row *matHeaderRowDef="columns"></tr><tr mat-row *matRowDef="let row; columns: columns"></tr>
-          <tr class="mat-row" *matNoDataRow><td class="mat-cell" [attr.colspan]="columns.length">No records yet.</td></tr>
-        </table>
-      </div>
-    }
-    <mat-paginator [length]="total()" [pageSize]="pageSize" [pageIndex]="page - 1" [pageSizeOptions]="[10, 20, 50]" (page)="onPage($event)" />`,
-  styles: `.table-wrap { overflow-x: auto; } table { width: 100%; } .cards { display: grid; gap: 10px; } .rec { padding: 12px; } .muted { color: #64748b; }`
+    <div class="page-header"><div><h1>Attendance history</h1><p>All of your attendance records.</p></div></div>
+    <mat-card class="table-card">
+      @if (loading()) { <mat-progress-bar mode="indeterminate" /> }
+      @if (responsive.isMobile()) {
+        <div>
+          @for (r of rows(); track r.id) {
+            <article class="rec">
+              <div class="rec-top"><strong>{{ r.attendanceDate }}</strong><span class="pill" [class]="'pill ' + statusClass(r)">{{ r.isMissingCheckOut ? 'Missing check-out' : r.status }}</span></div>
+              <div class="muted meta">{{ r.checkInAtUtc | businessTime: tz() }} → {{ r.checkOutAtUtc | businessTime: tz() }} · {{ r.workedMinutes | duration }}</div>
+            </article>
+          } @empty { <p class="empty">No records yet.</p> }
+        </div>
+      } @else {
+        <div class="table-wrap">
+          <table mat-table [dataSource]="rows()">
+            <ng-container matColumnDef="date"><th mat-header-cell *matHeaderCellDef>Date</th><td mat-cell *matCellDef="let r"><strong>{{ r.attendanceDate }}</strong></td></ng-container>
+            <ng-container matColumnDef="in"><th mat-header-cell *matHeaderCellDef>Check-in</th><td mat-cell *matCellDef="let r">{{ r.checkInAtUtc | businessTime: tz() }}</td></ng-container>
+            <ng-container matColumnDef="out"><th mat-header-cell *matHeaderCellDef>Check-out</th><td mat-cell *matCellDef="let r">{{ r.checkOutAtUtc | businessTime: tz() }}</td></ng-container>
+            <ng-container matColumnDef="worked"><th mat-header-cell *matHeaderCellDef>Worked</th><td mat-cell *matCellDef="let r">{{ r.workedMinutes | duration }}</td></ng-container>
+            <ng-container matColumnDef="status"><th mat-header-cell *matHeaderCellDef>Status</th><td mat-cell *matCellDef="let r"><span class="pill" [class]="'pill ' + statusClass(r)">{{ r.isMissingCheckOut ? 'Missing check-out' : r.status }}</span></td></ng-container>
+            <tr mat-header-row *matHeaderRowDef="columns"></tr><tr mat-row *matRowDef="let row; columns: columns"></tr>
+            <tr class="mat-row" *matNoDataRow><td class="mat-cell" [attr.colspan]="columns.length">No records yet.</td></tr>
+          </table>
+        </div>
+      }
+      <mat-paginator [length]="total()" [pageSize]="pageSize" [pageIndex]="page - 1" [pageSizeOptions]="[10, 20, 50]" (page)="onPage($event)" />
+    </mat-card>`,
+  styles: `
+    .rec { padding: 14px 16px; border-bottom: 1px solid var(--app-border); }
+    .rec-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .meta { margin-top: 8px; font-size: .84rem; }`
 })
 export class HistoryComponent {
   private readonly api = inject(ApiService);
@@ -51,6 +57,8 @@ export class HistoryComponent {
   protected readonly loading = signal(false);
   protected page = 1;
   protected pageSize = 20;
+
+  protected statusClass(r: Attendance): string { return r.isMissingCheckOut ? 'pill-danger' : r.status === 'Late' ? 'pill-warn' : 'pill-success'; }
 
   constructor() { this.load(); }
 

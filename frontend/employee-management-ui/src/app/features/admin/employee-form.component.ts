@@ -20,9 +20,13 @@ const PASSWORD = [Validators.required, Validators.minLength(8), Validators.patte
   selector: 'app-employee-form',
   imports: [ReactiveFormsModule, RouterLink, MatCardModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule, MatProgressBarModule],
   template: `
-    <h1>{{ id() ? 'Edit employee' : 'Add employee' }}</h1>
+    <div class="page-header">
+      <div><h1>{{ id() ? 'Edit employee' : 'Add employee' }}</h1>
+        <p>{{ id() ? 'Update personal and account details.' : 'Creates the employee record and their sign-in account.' }}</p></div>
+      <a mat-stroked-button routerLink="/admin/employees">Back to employees</a>
+    </div>
     @if (loading()) { <mat-progress-bar mode="indeterminate" /> }
-    <mat-card>
+    <mat-card class="form-card">
       <mat-card-content>
         <form [formGroup]="form" (ngSubmit)="submit()" novalidate class="grid">
           @for (f of fields; track f.name) {
@@ -46,8 +50,9 @@ const PASSWORD = [Validators.required, Validators.minLength(8), Validators.patte
       </mat-card-content>
     </mat-card>`,
   styles: `
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px 16px; padding-top: 12px; align-items: start; }
-    .buttons { grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: 8px; }`
+    .form-card { max-width: 920px; padding: 10px 8px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; padding-top: 12px; align-items: start; }
+    .buttons { grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: 8px; padding-top: 14px; border-top: 1px solid var(--app-border); }`
 })
 export class EmployeeFormComponent implements OnInit {
   readonly id = input<string>();

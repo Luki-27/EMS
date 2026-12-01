@@ -10,6 +10,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { Router, RouterLink } from '@angular/router';
 import { ApiService } from '../../core/api.service';
+import { InitialsPipe } from '../../core/format';
 import { EmployeeDetails } from '../../core/models';
 import { NotifyService } from '../../core/notify.service';
 import { ConfirmDialogComponent } from '../../shared/confirm-dialog.component';
@@ -19,44 +20,55 @@ import { SignatureViewComponent } from '../../shared/signature-view.component';
 @Component({
   selector: 'app-employee-detail',
   imports: [DatePipe, RouterLink, ReactiveFormsModule, MatCardModule, MatButtonModule, MatIconModule, MatFormFieldModule, MatInputModule,
-    MatProgressBarModule, SignatureViewComponent, SignaturePadComponent],
+    MatProgressBarModule, SignatureViewComponent, SignaturePadComponent, InitialsPipe],
   template: `
     @if (!e()) { <mat-progress-bar mode="indeterminate" /> }
     @if (e(); as emp) {
-      <div class="head">
-        <h1>{{ emp.firstName }} {{ emp.lastName }}</h1>
-        <div class="btns">
+      <div class="page-header">
+        <div class="person">
+          <span class="avatar avatar-lg">{{ emp.firstName + ' ' + emp.lastName | initials }}</span>
+          <div>
+            <h1>{{ emp.firstName }} {{ emp.lastName }}</h1>
+            <div class="tags"><span class="muted">{{ emp.employeeNumber }}</span>
+              <span class="pill pill-primary">{{ emp.role }}</span>
+              <span class="pill" [class.pill-success]="emp.isActive" [class.pill-danger]="!emp.isActive">{{ emp.isActive ? 'Active' : 'Inactive' }}</span></div>
+          </div>
+        </div>
+        <div class="page-actions">
           <a mat-stroked-button routerLink="/admin/employees"><mat-icon>arrow_back</mat-icon> Back</a>
-          <a mat-flat-button color="primary" [routerLink]="['/admin/employees', emp.id, 'edit']"><mat-icon>edit</mat-icon> Edit</a>
           <button mat-stroked-button (click)="toggleStatus(emp)">{{ emp.isActive ? 'Deactivate' : 'Activate' }}</button>
+          <a mat-flat-button color="primary" [routerLink]="['/admin/employees', emp.id, 'edit']"><mat-icon>edit</mat-icon> Edit</a>
         </div>
       </div>
       <div class="grid">
-        <mat-card><mat-card-header><mat-card-title>Details</mat-card-title></mat-card-header>
-          <mat-card-content>
-            <dl>
-              <dt>Employee number</dt><dd>{{ emp.employeeNumber }}</dd>
-              <dt>Status</dt><dd>{{ emp.isActive ? 'Active' : 'Inactive' }}</dd>
-              <dt>Role</dt><dd>{{ emp.role }}</dd>
+        <mat-card>
+          <h2 class="card-title">Details</h2>
+          <div class="card-body">
+            <dl class="details">
               <dt>Email</dt><dd>{{ emp.email }}</dd>
               <dt>Phone</dt><dd>{{ emp.phoneNumber }}</dd>
               <dt>National ID</dt><dd>{{ emp.nationalId }}</dd>
-              <dt>Date of birth</dt><dd>{{ emp.dateOfBirth | date: 'mediumDate' }} (age {{ emp.age }})</dd>
+              <dt>Date of birth</dt><dd>{{ emp.dateOfBirth | date: 'mediumDate' }}</dd>
+              <dt>Age</dt><dd>{{ emp.age }}</dd>
               <dt>Created</dt><dd>{{ emp.createdAtUtc | date: 'medium' }}</dd>
             </dl>
-          </mat-card-content></mat-card>
+          </div>
+        </mat-card>
 
-        <mat-card><mat-card-header><mat-card-title>Signature</mat-card-title></mat-card-header>
-          <mat-card-content>
+        <mat-card>
+          <h2 class="card-title">Signature</h2>
+          <div class="card-body">
             <app-signature-view [loader]="loader" [version]="version()" />
             <p class="hint">Upload a PNG/JPEG (max 512 KB) or draw one.</p>
             <input #file type="file" accept="image/png,image/jpeg" hidden (change)="upload(emp, file)" />
             <button mat-stroked-button (click)="file.click()"><mat-icon>upload</mat-icon> Upload image</button>
             <app-signature-pad class="pad" (signed)="uploadBlob(emp, $event)" />
-          </mat-card-content></mat-card>
+          </div>
+        </mat-card>
 
-        <mat-card><mat-card-header><mat-card-title>Reset password</mat-card-title></mat-card-header>
-          <mat-card-content>
+        <mat-card>
+          <h2 class="card-title">Reset password</h2>
+          <div class="card-body">
             <form (ngSubmit)="reset(emp)" class="reset">
               <mat-form-field appearance="outline"><mat-label>New password</mat-label>
                 <input matInput type="password" [formControl]="password" autocomplete="new-password" />
@@ -64,17 +76,15 @@ import { SignatureViewComponent } from '../../shared/signature-view.component';
               </mat-form-field>
               <button mat-flat-button color="primary" type="submit">Reset password</button>
             </form>
-          </mat-card-content></mat-card>
+          </div>
+        </mat-card>
       </div>
     }`,
   styles: `
-    .head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-    .btns { display: flex; gap: 8px; flex-wrap: wrap; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; align-items: start; }
-    dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 12px 0 0; }
-    dt { color: #64748b; } dd { margin: 0; word-break: break-word; }
-    .hint { color: #64748b; font-size: .85rem; } .pad { display: block; margin-top: 12px; }
-    .reset { display: flex; flex-direction: column; gap: 4px; padding-top: 12px; }`
+    .tags { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 6px; font-size: .86rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr)); gap: 16px; align-items: start; }
+    .hint { color: var(--app-muted); font-size: .82rem; } .pad { display: block; margin-top: 14px; }
+    .reset { display: flex; flex-direction: column; gap: 4px; }`
 })
 export class EmployeeDetailComponent implements OnInit {
   readonly id = input.required<string>();

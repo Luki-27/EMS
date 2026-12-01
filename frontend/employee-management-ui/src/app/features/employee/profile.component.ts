@@ -8,6 +8,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { ApiService } from '../../core/api.service';
 import { AuthService } from '../../core/auth.service';
+import { InitialsPipe } from '../../core/format';
 import { EmployeeProfile } from '../../core/models';
 import { NotifyService } from '../../core/notify.service';
 import { SignaturePadComponent } from '../../shared/signature-pad.component';
@@ -16,23 +17,27 @@ import { SignatureViewComponent } from '../../shared/signature-view.component';
 @Component({
   selector: 'app-profile',
   imports: [ReactiveFormsModule, MatCardModule, MatButtonModule, MatIconModule, MatFormFieldModule, MatInputModule, MatProgressBarModule,
-    SignatureViewComponent, SignaturePadComponent],
+    SignatureViewComponent, SignaturePadComponent, InitialsPipe],
   template: `
-    <h1>My profile</h1>
+    <div class="page-header"><div><h1>My profile</h1><p>Your details, signature and password.</p></div></div>
     @if (!p()) { <mat-progress-bar mode="indeterminate" /> }
     @if (p(); as me) {
       <div class="grid">
-        <mat-card><mat-card-header><mat-card-title>{{ me.fullName }}</mat-card-title><mat-card-subtitle>{{ me.employeeNumber }}</mat-card-subtitle></mat-card-header>
-          <mat-card-content>
-            <dl>
+        <mat-card>
+          <div class="identity"><span class="avatar avatar-lg">{{ me.fullName | initials }}</span>
+            <div><strong>{{ me.fullName }}</strong><span class="muted">{{ me.employeeNumber }}</span></div></div>
+          <div class="card-body">
+            <dl class="details">
               <dt>Email</dt><dd>{{ me.email }}</dd><dt>Role</dt><dd>{{ me.role }}</dd>
               <dt>Phone</dt><dd>{{ me.phoneNumber }}</dd><dt>National ID</dt><dd>{{ me.maskedNationalId }}</dd><dt>Age</dt><dd>{{ me.age }}</dd>
             </dl>
             <p class="hint">Identity details can only be changed by an administrator.</p>
-          </mat-card-content></mat-card>
+          </div>
+        </mat-card>
 
-        <mat-card><mat-card-header><mat-card-title>Signature</mat-card-title></mat-card-header>
-          <mat-card-content>
+        <mat-card>
+          <h2 class="card-title">Signature</h2>
+          <div class="card-body">
             <app-signature-view [loader]="loader" [version]="version()" />
             @if (!me.hasSignature) {
               <p class="hint">No signature yet. Upload a PNG/JPEG (max 512 KB) or draw one below.</p>
@@ -40,24 +45,28 @@ import { SignatureViewComponent } from '../../shared/signature-view.component';
               <button mat-stroked-button (click)="file.click()"><mat-icon>upload</mat-icon> Upload image</button>
               <app-signature-pad class="pad" (signed)="send($event, 'signature.png')" />
             } @else { <p class="hint">To change your signature, contact an administrator.</p> }
-          </mat-card-content></mat-card>
+          </div>
+        </mat-card>
 
-        <mat-card><mat-card-header><mat-card-title>Change password</mat-card-title></mat-card-header>
-          <mat-card-content>
+        <mat-card>
+          <h2 class="card-title">Change password</h2>
+          <div class="card-body">
             <form [formGroup]="pw" (ngSubmit)="changePassword()" class="pw">
               <mat-form-field appearance="outline"><mat-label>Current password</mat-label><input matInput type="password" formControlName="current" autocomplete="current-password" /></mat-form-field>
               <mat-form-field appearance="outline"><mat-label>New password</mat-label><input matInput type="password" formControlName="next" autocomplete="new-password" />
                 @if (pw.controls.next.touched && pw.controls.next.invalid) { <mat-error>At least 8 characters</mat-error> }</mat-form-field>
               <button mat-flat-button color="primary" type="submit">Change password</button>
             </form>
-          </mat-card-content></mat-card>
+          </div>
+        </mat-card>
       </div>
     }`,
   styles: `
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; align-items: start; }
-    dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 12px 0 0; } dt { color: #64748b; } dd { margin: 0; }
-    .hint { color: #64748b; font-size: .85rem; } .pad { display: block; margin-top: 12px; }
-    .pw { display: flex; flex-direction: column; gap: 4px; padding-top: 12px; }`
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr)); gap: 16px; align-items: start; }
+    .identity { display: flex; align-items: center; gap: 14px; padding: 20px 20px 0; }
+    .identity strong { display: block; font-size: 1.1rem; }
+    .hint { color: var(--app-muted); font-size: .82rem; } .pad { display: block; margin-top: 14px; }
+    .pw { display: flex; flex-direction: column; gap: 4px; }`
 })
 export class ProfileComponent implements OnInit {
   private readonly api = inject(ApiService);

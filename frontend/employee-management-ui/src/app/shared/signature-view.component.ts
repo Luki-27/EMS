@@ -8,8 +8,8 @@ import { Observable } from 'rxjs';
     @if (url(); as src) { <img [src]="src" alt="Signature" /> }
     @else { <p class="empty">{{ loading() ? 'Loading…' : 'No signature on file.' }}</p> }`,
   styles: `
-    img { max-width: 320px; width: 100%; background: #fff; border: 1px solid #dce5eb; border-radius: 8px; padding: 6px; }
-    .empty { color: #64748b; margin: 0; }`
+    img { max-width: 320px; width: 100%; background: #fff; border: 1px solid var(--app-border); border-radius: 12px; padding: 8px; }
+    .empty { margin: 0; padding: 22px; border: 1px dashed #cbd5e1; border-radius: 12px; font-size: .88rem; }`
 })
 export class SignatureViewComponent {
   readonly loader = input.required<() => Observable<Blob>>();
